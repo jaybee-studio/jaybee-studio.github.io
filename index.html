@@ -242,6 +242,26 @@ ol.steps{margin:0;padding:1.4rem 0 0;display:grid;grid-template-columns:repeat(a
 .steps p{margin:0;color:var(--muted);font-size:.93rem}
 
 /* order */
+.package-head{margin-top:0}
+.packages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 clamp(2rem,4vw,3rem)}
+.package-card{position:relative;display:block;cursor:pointer;min-width:0}
+.package-card>input{position:absolute;opacity:0;pointer-events:none}
+.package-body{height:100%;display:flex;flex-direction:column;gap:.8rem;padding:clamp(1.2rem,2.5vw,1.7rem);border:1px solid var(--line);border-radius:22px;background:var(--surface);transition:border-color .2s,box-shadow .2s,transform .2s}
+.package-card:hover .package-body{transform:translateY(-2px);border-color:var(--blue)}
+.package-card>input:checked+.package-body{border:2px solid var(--blue);padding:calc(clamp(1.2rem,2.5vw,1.7rem) - 1px);box-shadow:0 10px 30px rgba(23,63,156,.10)}
+.package-card>input:focus-visible+.package-body{outline:2px solid var(--accent);outline-offset:3px}
+.package-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.package-check{width:25px;height:25px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:transparent;font-weight:800}
+.package-card>input:checked+.package-body .package-check{background:var(--blue);border-color:var(--blue);color:#fff}
+.package-body>strong{font:800 clamp(1.1rem,2.2vw,1.45rem) var(--display);line-height:1.2}
+.package-price{font:900 clamp(1.5rem,3vw,2rem) var(--display);letter-spacing:-.04em;color:var(--blue)}
+.package-price small{font:500 .85rem var(--body);color:var(--muted);letter-spacing:0}
+.package-desc{color:var(--muted);font-size:.92rem}
+.package-list{display:grid;gap:.45rem;margin:.2rem 0}
+.package-list span{font-size:.9rem}
+.package-list span::before{content:"✓";color:var(--ok);font-weight:800;margin-right:.55rem}
+.package-foot{margin-top:auto;padding-top:.8rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+@media(max-width:700px){.packages{grid-template-columns:1fr}}
 .order{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1rem,3vw,2rem);align-items:start}
 @media (max-width:860px){.order{grid-template-columns:1fr}}
 .order .side{background:linear-gradient(180deg,var(--sky),var(--sky2));color:var(--on-sky);border-radius:22px;padding:clamp(1.4rem,3vw,2.2rem) clamp(1.2rem,3vw,2rem) 0;overflow:hidden;position:relative}
@@ -496,6 +516,45 @@ footer .script2{font-family:var(--script);writing-mode:vertical-lr;color:var(--g
   </section>
 
   <section id="order">
+    <div class="head package-head">
+      <div><div class="orn mini" aria-hidden="true"></div><h2 data-i18n="pkg_h">Үйлчилгээний багц сонгох</h2></div>
+      <p data-i18n="pkg_intro">Танд тохирох багцаа сонгоод доорх захиалгын маягтыг бөглөөрэй.</p>
+    </div>
+    <div class="packages" role="radiogroup" aria-label="Үйлчилгээний багц">
+      <label class="package-card">
+        <input type="radio" name="package" value="smm-monthly">
+        <span class="package-body">
+          <span class="package-top"><span class="mono" data-i18n="pkg_smm_tag">САРЫН ҮНДСЭН БАГЦ</span><span class="package-check" aria-hidden="true">✓</span></span>
+          <strong data-i18n="pkg_smm">Social Media Marketing</strong>
+          <span class="package-price">1,500,000₮ <small data-i18n="pkg_month">/ 1 сар</small></span>
+          <span class="package-desc" data-i18n="pkg_smm_desc">Бизнесийн сошиал сувгийн контент төлөвлөлт, дизайн, видео болон нийтлэл.</span>
+          <span class="package-list">
+            <span data-i18n="pkg_smm_1">12 постер дизайн</span>
+            <span data-i18n="pkg_smm_2">4–8 Reel видео</span>
+            <span data-i18n="pkg_smm_3">Долоо хоног бүрийн контент төлөвлөгөө</span>
+            <span data-i18n="pkg_smm_4">Контентыг аккаунтад нийтлэх</span>
+            <span data-i18n="pkg_smm_5">Контент бүрт 2 удаагийн жижиг засвар</span>
+            <span data-i18n="pkg_smm_6">Сарын ажлын тайлан</span>
+          </span>
+          <span class="package-foot" data-i18n="pkg_smm_pay">50% урьдчилгаа · 50% үйлчилгээний 14 дэх өдөр</span>
+        </span>
+      </label>
+      <label class="package-card">
+        <input type="radio" name="package" value="custom">
+        <span class="package-body">
+          <span class="package-top"><span class="mono" data-i18n="pkg_custom_tag">ӨӨРТ ТОХИРСОН ШИЙДЭЛ</span><span class="package-check" aria-hidden="true">✓</span></span>
+          <strong data-i18n="pkg_custom">Тусгай захиалга</strong>
+          <span class="package-price" data-i18n="pkg_quote">Үнийн санал авах</span>
+          <span class="package-desc" data-i18n="pkg_custom_desc">Лого, брэндинг, веб сайт, чатбот, хэвлэл болон бусад үйлчилгээг өөрийн хэрэгцээнд тохируулан сонгоно.</span>
+          <span class="package-list">
+            <span data-i18n="pkg_custom_1">Үйлчилгээний хүрээг хамт тодорхойлно</span>
+            <span data-i18n="pkg_custom_2">Төсөлд тохирсон хугацаа, үнэ</span>
+            <span data-i18n="pkg_custom_3">Нэмэлт шаардлагад уян хатан</span>
+          </span>
+          <span class="package-foot" data-i18n="pkg_custom_foot">Доорх маягтаар хэрэгцээгээ тайлбарлана уу.</span>
+        </span>
+      </label>
+    </div>
     <div class="order">
       <div class="side">
         <div class="mono" data-i18n="o_eye">Захиалга</div>
@@ -870,7 +929,16 @@ p2t:"Чиглэл тодорхойлох",p2d:"Таны зорилгод ний�
 p3t:"Бүтээх",p3d:"Сонгосон концепцын дагуу дизайныг боловсруулж, шаардлагатай засвар, сайжруулалтыг хийнэ.",
 p4t:"Хүлээлгэн өгөх",p4d:"Бэлэн болсон бүтээл, веб сайт эсвэл системийг ашиглах зааврын хамт хүлээлгэн өгнө.",
 o_eye:"Захиалга",o_h:"Таны дараагийн санааг <em>хамтдаа</em> бүтээе.",o_p:"Төслийнхөө талаар бидэнд ярьж өгөөрэй. Таны хэрэгцээг сонсож, тохирох шийдэл болон үнийн саналыг хүргүүлэхэд бэлэн байна. Маягтыг бөглөсний дараа мэдээллээ Telegram-аар шууд илгээх боломжтой. Бид ажлын нэг өдрийн дотор хариу өгнө.",
-f_svc:"Танд ямар үйлчилгээ хэрэгтэй вэ?",f_bud:"Төслийн төсөв",f_when:"Хэрэгжүүлэх хугацаа",f_det:"Төслийн дэлгэрэнгүй мэдээлэл",f_name:"Таны нэр",f_con:"Холбоо барих утас эсвэл хаяг",
+pkg_h:"Үйлчилгээний багц сонгох",pkg_intro:"Танд тохирох багцаа сонгоод доорх захиалгын маягтыг бөглөөрэй.",
+pkg_smm_tag:"САРЫН ҮНДСЭН БАГЦ",pkg_smm:"Social Media Marketing",pkg_month:"/ 1 сар",
+pkg_smm_desc:"Бизнесийн сошиал сувгийн контент төлөвлөлт, дизайн, видео болон нийтлэл.",
+pkg_smm_1:"12 постер дизайн",pkg_smm_2:"4–8 Reel видео",pkg_smm_3:"Долоо хоног бүрийн контент төлөвлөгөө",pkg_smm_4:"Контентыг аккаунтад нийтлэх",pkg_smm_5:"Контент бүрт 2 удаагийн жижиг засвар",pkg_smm_6:"Сарын ажлын тайлан",
+pkg_smm_pay:"50% урьдчилгаа · 50% үйлчилгээний 14 дэх өдөр",
+pkg_custom_tag:"ӨӨРТ ТОХИРСОН ШИЙДЭЛ",pkg_custom:"Тусгай захиалга",pkg_quote:"Үнийн санал авах",
+pkg_custom_desc:"Лого, брэндинг, веб сайт, чатбот, хэвлэл болон бусад үйлчилгээг өөрийн хэрэгцээнд тохируулан сонгоно.",
+pkg_custom_1:"Үйлчилгээний хүрээг хамт тодорхойлно",pkg_custom_2:"Төсөлд тохирсон хугацаа, үнэ",pkg_custom_3:"Нэмэлт шаардлагад уян хатан",
+pkg_custom_foot:"Доорх маягтаар хэрэгцээгээ тайлбарлана уу.",pkg_none:"Багц сонгоогүй – тусгай захиалга",
+l_package:"Сонгосон багц",f_svc:"Танд ямар үйлчилгээ хэрэгтэй вэ?",f_bud:"Төслийн төсөв",f_when:"Хэрэгжүүлэх хугацаа",f_det:"Төслийн дэлгэрэнгүй мэдээлэл",f_name:"Таны нэр",f_con:"Холбоо барих утас эсвэл хаяг",
 f_detph:"Бизнесийн чиглэл, зорилго, жишээ болгох сайт эсвэл брэнд...",f_go:"Төслийн мэдээлэл үүсгэх →",
 b0:"Хараахан мэдэхгүй",w0:"Уян хатан",w1:"Яаралтай, 1 долоо хоног",w2:"2–4 долоо хоног",w3:"1–2 сар",
 r_ok:"Таны төслийн мэдээлэл бэлэн боллоо.",r_tg:"Telegram-аар илгээх",r_copy:"Хуулах",r_edit:"Засах",
@@ -901,7 +969,16 @@ p2t:"Concept",p2d:"I propose a direction, colors and sample screens. You choose.
 p3t:"Design",p3d:"I design the chosen direction in full and handle revisions.",
 p4t:"Delivery",p4d:"You receive final files, the site or the chatbot, with instructions for using it.",
 o_eye:"Order",o_h:"Tell me about <em>your project</em>",o_p:"Fill in the form and your brief is ready. Send it straight to Telegram, or copy it into any other channel. I reply within one working day.",
-f_svc:"What do you need",f_bud:"Budget",f_when:"Timeline",f_det:"About the project",f_name:"Name",f_con:"Phone or contact handle",
+pkg_h:"Choose a service package",pkg_intro:"Choose a package that fits your needs, then complete the order form below.",
+pkg_smm_tag:"MONTHLY CORE PACKAGE",pkg_smm:"Social Media Marketing",pkg_month:"/ 1 month",
+pkg_smm_desc:"Social content planning, design, short-form video and publishing for your business channels.",
+pkg_smm_1:"12 poster designs",pkg_smm_2:"4–8 Reel videos",pkg_smm_3:"Weekly content plan",pkg_smm_4:"Publishing to your account",pkg_smm_5:"Up to 2 minor revisions per content item",pkg_smm_6:"Monthly work report",
+pkg_smm_pay:"50% deposit · 50% on service day 14",
+pkg_custom_tag:"TAILORED SOLUTION",pkg_custom:"Custom project",pkg_quote:"Request a quote",
+pkg_custom_desc:"Choose logo, branding, website, chatbot, print and other services based on your needs.",
+pkg_custom_1:"Define the scope together",pkg_custom_2:"Timeline and price tailored to the project",pkg_custom_3:"Flexible additional requirements",
+pkg_custom_foot:"Describe what you need in the form below.",pkg_none:"No package selected – custom project",
+l_package:"Selected package",f_svc:"What do you need",f_bud:"Budget",f_when:"Timeline",f_det:"About the project",f_name:"Name",f_con:"Phone or contact handle",
 f_detph:"Your line of business, goals, any sites or brands you like...",f_go:"Create brief →",
 b0:"Not sure yet",w0:"Flexible",w1:"Urgent, 1 week",w2:"2–4 weeks",w3:"1–2 months",
 r_ok:"Your brief is ready.",r_tg:"Send on Telegram ↗",r_copy:"Copy",r_edit:"Edit",
@@ -1046,10 +1123,22 @@ $("#theme").addEventListener("click",function(){
 
 function val(id){return $(id).value.trim();}
 function selText(id){var s=$(id);return s.options[s.selectedIndex].text;}
+document.querySelectorAll('input[name=package]').forEach(function(input){
+  input.addEventListener("change",function(){
+    if(input.value==="smm-monthly"){
+      var marketing=document.querySelector('input[name=svc][value="4"]');
+      if(marketing)marketing.checked=true;
+      $("#budget").value="3";
+    }
+  });
+});
 function buildBrief(){
   var t=T[lang],svc=[];
   document.querySelectorAll('input[name=svc]:checked').forEach(function(i){svc.push(t["s"+i.value+"t"]);});
+  var chosenPackage=document.querySelector('input[name=package]:checked');
+  var packageLabel=chosenPackage?(chosenPackage.value==="smm-monthly"?t.pkg_smm:t.pkg_custom):t.pkg_none;
   var L=[t.brief,"",
+    t.l_package+": "+packageLabel,
     t.l_svc+": "+svc.join(", "),
     t.l_bud+": "+selText("#budget"),
     t.l_when+": "+selText("#when"),
