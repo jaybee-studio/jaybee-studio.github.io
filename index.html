@@ -1141,11 +1141,12 @@ function val(id){return $(id).value.trim();}
 function selText(id){var s=$(id);return s.options[s.selectedIndex].text;}
 document.querySelectorAll('input[name=package]').forEach(function(input){
   input.addEventListener("change",function(){
-    if(input.value==="smm-monthly"){
-      var marketing=document.querySelector('input[name=svc][value="4"]');
-      if(marketing)marketing.checked=true;
-      $("#budget").value="3";
-    }
+    var serviceMap={"smm-monthly":["4"],starter:["1","2"],growth:["4"],automation:["2","3"],allinone:["1","2","3","4"]};
+    (serviceMap[input.value]||[]).forEach(function(v){
+      var field=document.querySelector('input[name=svc][value="'+v+'"]');
+      if(field)field.checked=true;
+    });
+    $("#budget").value=input.value==="allinone"?"4":"3";
   });
 });
 function buildBrief(){
