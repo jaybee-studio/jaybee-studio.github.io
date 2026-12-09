@@ -1152,7 +1152,8 @@ function buildBrief(){
   var t=T[lang],svc=[];
   document.querySelectorAll('input[name=svc]:checked').forEach(function(i){svc.push(t["s"+i.value+"t"]);});
   var chosenPackage=document.querySelector('input[name=package]:checked');
-  var packageNames={"smm-monthly":t.pkg_smm,starter:t.bundle_starter,growth:t.bundle_growth,automation:t.bundle_auto,allinone:t.bundle_all,custom:t.pkg_custom};\n  var packageLabel=chosenPackage?(packageNames[chosenPackage.value]||t.pkg_custom):t.pkg_none;
+  var packageNames={"smm-monthly":t.pkg_smm,starter:t.bundle_starter,growth:t.bundle_growth,automation:t.bundle_auto,allinone:t.bundle_all,custom:t.pkg_custom};
+  var packageLabel=chosenPackage?(packageNames[chosenPackage.value]||t.pkg_custom):t.pkg_none;
   var L=[t.brief,"",
     t.l_package+": "+packageLabel,
     t.l_svc+": "+svc.join(", "),
