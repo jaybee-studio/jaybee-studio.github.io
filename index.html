@@ -1050,8 +1050,7 @@ var WORKS=[
  {n:"Bugat Lodge",slug:"bugat-lodge",t:"brand",c1:"#0e1d3a",c2:"#c4a25a",ink:"#f3ead4"},
  {n:"Derma Solution",slug:"derma-solution",t:"brandsoc",c1:"#0f766e",c2:"#f5a623",ink:"#ffffff"},
  {n:"Social guideline",slug:"social-guideline",t:"guide",c1:"#173f9c",c2:"#e9a800",ink:"#ffffff"},
- {n:"Цэлмэг интернэйшнл",slug:"tselmeg-international",t:"design",c1:"#c8202d",c2:"#0b1d52",ink:"#ffffff"},
- {n:"Цэлмэг дижитал сургууль",slug:"tselmeg-digital-school",t:"design",c1:"#8a1620",c2:"#f2b705",ink:"#ffffff"},
+ {n:"Цэлмэг Дижитал Интернэйшнл",slug:"tselmeg-international",sources:["tselmeg-international","tselmeg-digital-school"],t:"design",c1:"#c8202d",c2:"#0b1d52",ink:"#ffffff"},
  {n:"Tselmeg Tech School",slug:"tselmeg-tech-school",t:"design",c1:"#0b1d52",c2:"#c8202d",ink:"#ffffff"},
  {n:"Хөгжил трейд ХХК",slug:"khugjil-trade",t:"design",c1:"#e9a800",c2:"#173f9c",ink:"#0b1d52"},
  {n:"Практикал",slug:"practical",t:"design",c1:"#2a3b6e",c2:"#e9a800",ink:"#ffffff"},
@@ -1381,7 +1380,7 @@ function loadCat(){
   if(cat&&cat.locked){G.locked=true;G.loading=false;showImg();return;}
   G.locked=false;G.loading=true;showImg();
   var base="works/"+w.slug+(mine?"/"+mine:"");
-  probeAll(base,!!(cat&&cat.video)).then(function(list){
+  (w.sources?Promise.all(w.sources.map(function(slug){return probeAll("works/"+slug,false);})).then(function(lists){return [].concat.apply([],lists);}):probeAll(base,!!(cat&&cat.video))).then(function(list){
     if(G.w!==w||G.cat!==mine)return;
     G.list=list;G.loading=false;G.i=0;showImg();
     if(list.length)$("#mnote").textContent=list.length+" "+T[lang].m_items;
