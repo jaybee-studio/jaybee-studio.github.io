@@ -32,8 +32,10 @@ const sortBoard = (a) => a.sort((x, y) => rankKey(y) - rankKey(x) || (x.t || 0) 
 
 export default {
   async fetch(req, env) {
+    const origin = req.headers.get("Origin");
+    const allowed = new Set([env.ALLOWED_ORIGIN, "https://jackprost247.github.io", "https://jaybee-studio.github.io"].filter(Boolean));
     const cors = {
-      "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN,
+      "Access-Control-Allow-Origin": allowed.has(origin) ? origin : "null",
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Vary": "Origin",
@@ -43,7 +45,7 @@ export default {
 
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (req.method !== "POST") return reply({ ok: false }, 405);
-    if (req.headers.get("Origin") !== env.ALLOWED_ORIGIN) return reply({ ok: false }, 403);
+    if (!allowed.has(origin)) return reply({ ok: false }, 403);
 
     let data;
     try { data = await req.json(); } catch { return reply({ ok: false }, 400); }
