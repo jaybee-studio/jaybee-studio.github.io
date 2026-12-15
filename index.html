@@ -678,15 +678,7 @@ footer .script2{font-family:var(--script);writing-mode:vertical-lr;color:var(--g
   </footer>
 </main>
 
-<button class="cbfab" id="cbfab" hidden type="button" aria-controls="cbwin" data-i18n="cb_open">Чатбот туршиж үзэх</button>
-<div class="cbwin" id="cbwin" hidden role="dialog" aria-label="Demo chatbot">
-  <div class="cbhead"><div><b>Demo chatbot</b><small data-i18n="cb_sub">ТУРШИЛТЫН ХУВИЛБАР</small></div><button type="button" id="cbx" aria-label="Close">✕</button></div>
-  <div class="cbnote" data-i18n="cb_note">Жишээ бизнес, зохиомол мэдээлэл</div>
-  <div class="cblog" id="cblog" aria-live="polite"></div>
-  <div class="cbq" id="cbq"></div>
-  <form class="cbform" id="cbform"><input id="cbin" type="text" autocomplete="off" data-i18n-ph="cb_ph" placeholder="Асуултаа бичнэ үү…"><button type="submit" data-i18n="cb_send">Илгээх</button></form>
-</div>
-
+<button class="cbfab" id="cbfab" hidden type="button" data-i18n="cb_open">Чатбот туршиж үзэх</button>
 <div class="modal" id="magic" hidden role="dialog" aria-modal="true" aria-labelledby="mgtitle">
   <div class="mgpanel">
     <div class="mghead">
@@ -1311,6 +1303,7 @@ function showImg(){
   if(!vid.paused)vid.pause();
   $("#mcount").hidden=true;$("#mprev").hidden=true;$("#mnext").hidden=true;
   if(G.locked){renderLock();lock.hidden=false;$("#mthumbs").innerHTML="";return;}
+  if(G.w.slug==="luxwood"&&cat&&cat.k==="chatbot"){soon.hidden=false;soon.style.background=G.w.c1;soon.style.color=G.w.ink;soon.innerHTML="";var a=document.createElement("a");a.className="chip";a.href="ai-chat-preview/index.html?bot=mina";a.textContent=lang==="mn"?"Mina AI · Демо турших":"Try Mina AI demo";soon.appendChild(a);$("#mthumbs").innerHTML="";return;}
   if(!L.length){
     soon.hidden=false;soon.style.background=G.w.c1;soon.style.color=G.w.ink;soon.innerHTML="";
     if(G.w.links&&!G.loading){
@@ -1383,7 +1376,7 @@ function loadCat(){
   G.list=[];G.i=0;$("#mthumbs").innerHTML="";$("#mnote").textContent="";
   var v=$("#mvid");if(!v.paused)v.pause();v.removeAttribute("src");
   if(cat&&cat.locked){G.locked=true;G.loading=false;showImg();return;}
-  G.locked=false;G.loading=true;showImg();
+  G.locked=false;if(w.slug==="luxwood"&&mine==="chatbot"){G.loading=false;showImg();return;}G.loading=true;showImg();
   var base="works/"+w.slug+(mine?"/"+mine:"");
   (w.sources?Promise.all(w.sources.map(function(slug){return probeAll("works/"+slug,false);})).then(function(lists){return [].concat.apply([],lists);}):probeAll(base,!!(cat&&cat.video))).then(function(list){
     if(G.w!==w||G.cat!==mine)return;
@@ -1421,65 +1414,14 @@ document.addEventListener("keydown",function(e){
   },{passive:true});
 })();
 
-/* ---------- Demo chatbot (зохиомол мэдээлэл) ---------- */
-/* Өөрийн чатботын сценарийг энд солино: DEMO.mn / DEMO.en дотор node-уудыг засна. */
-var DEMO={
-mn:{hi:"Сайн байна уу! Би «Demo Кафе»-ийн туршилтын бот. Юугаар туслах вэ?",
- nodes:{
- menu:{k:["цэс","меню","унд","хоол","кофе","menu","ces","tses","tsees","coffe","kofe","kophe","latte","unden","hool","hoolo","hund","yu bn","yu baina","uu baina"],a:"Манай цэс (жишээ):\n☕ Латте — 8,000₮\n☕ Американо — 6,000₮\n🥐 Круассан — 5,500₮\n🍰 Бялуу — 9,000₮",q:["Захиалах","Ажлын цаг"]},
- hours:{k:["цаг","хэдээс","нээлттэй","hours","tsag","hedees","hedeese","neelttei","neeh","hagas","hed ve","hed bn"],a:"Өдөр бүр 09:00 – 21:00 цагт нээлттэй (жишээ).",q:["Хаяг","Цэс"]},
- addr:{k:["хаяг","хаана","байршил","address","hayag","haya","haana","bairshil","bairlal","bairlal","hed d"],a:"Улаанбаатар, Сүхбаатар дүүрэг, жишээ хаяг 12-р байр (зохиомол).",q:["Ажлын цаг","Цэс"]},
- order:{k:["захиал","авъя","авмаар","авна","order","zahial","zahialga","awmaar","avmaar","awya","avya","awna","avna","awah","avah","awii","zahialy","zahialmaar"],a:"Сайхан байна! Юу захиалах вэ? Нэр, тоо ширхгээ бичээрэй. (Туршилт тул бодит захиалга үүсэхгүй.)",q:["Цэс"]},
- human:{k:["хүн","оператор","менежер","холбогд","hun","operator","menejer","holbogd","holboo","holbo","dugaar","utas"],a:"Оператортой холбох үед энд таны утас авч, ажилтанд дамжуулна. (Жишээ)",q:["Цэс","Ажлын цаг"]},
- thanks:{k:["баярлалаа","thanks","thank","bayarlalaa","bayrlalaa","bayrllaa","bayrlalaa","bayrtai","баяртай"],a:"Баяртай! Дахин асуух зүйл гарвал бичээрэй 🙂",q:[]}},
- fallback:"Уучлаарай, үүнийг одоогоор ойлгосонгүй. Доорх сонголтоос аль нэгийг дарна уу.",
- start:["Цэс","Ажлын цаг","Хаяг","Захиалах","Оператор"],
- map:{"Цэс":"menu","Ажлын цаг":"hours","Хаяг":"addr","Захиалах":"order","Оператор":"human"}},
-en:{hi:"Hi! I'm the demo bot of “Demo Cafe”. How can I help?",
- nodes:{
- menu:{k:["menu","drink","food","coffee"],a:"Our menu (sample):\n☕ Latte — 8,000₮\n☕ Americano — 6,000₮\n🥐 Croissant — 5,500₮\n🍰 Cake — 9,000₮",q:["Order","Hours"]},
- hours:{k:["hour","open","time"],a:"Open daily 09:00 – 21:00 (sample).",q:["Address","Menu"]},
- addr:{k:["address","where","location"],a:"Ulaanbaatar, Sukhbaatar district, sample address bldg 12 (fictional).",q:["Hours","Menu"]},
- order:{k:["order","buy"],a:"Great! What would you like? Write item and quantity. (Demo only, no real order is created.)",q:["Menu"]},
- human:{k:["human","operator","manager","agent"],a:"For a live operator the bot would take your phone number and pass it to staff. (Sample)",q:["Menu","Hours"]},
- thanks:{k:["thank"],a:"Bye! Ask anytime 🙂",q:[]}},
- fallback:"Sorry, I didn't get that. Please pick one of the options below.",
- start:["Menu","Hours","Address","Order","Operator"],
- map:{"Menu":"menu","Hours":"hours","Address":"addr","Order":"order","Operator":"human"}}
-};
+/* Isolated chatbot preview; never uses CONFIG.endpoint. */
 (function(){
-  var fab=$("#cbfab"),win=$("#cbwin"),log=$("#cblog"),qs=$("#cbq"),inp=$("#cbin"),started=false,busy=false;
-  function D(){return DEMO[lang]||DEMO.mn;}
-  function say(txt,who){var d=document.createElement("div");d.className="cbm "+who;d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
-  function chips(arr){qs.innerHTML="";arr.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x;b.onclick=function(){ask(x);};qs.appendChild(b);});}
-  var hist=[];
-  function norm(x){return x.toLowerCase().replace(/ө/g,"о").replace(/ү/g,"у").replace(/[^a-z0-9а-яё\s]/g," ");}
-  function find(txt){var d=D(),l=norm(txt);if(d.map[txt])return d.nodes[d.map[txt]];
-    var extra={"Захиалах":"order","Ажлын цаг":"hours","Хаяг":"addr","Цэс":"menu","Order":"order","Hours":"hours","Address":"addr","Menu":"menu"};if(extra[txt]&&d.nodes[extra[txt]])return d.nodes[extra[txt]];
-    var ord=["order","thanks","human","hours","addr","menu"];for(var oi=0;oi<ord.length;oi++){var n=ord[oi];if(!d.nodes[n])continue;var ks=d.nodes[n].k;for(var i=0;i<ks.length;i++)if(l.indexOf(norm(ks[i]).trim())>-1)return d.nodes[n];}return null;}
-  function ai(){if(!CONFIG.endpoint)return Promise.reject();
-    var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},15000);
-    return fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat:hist}),signal:ctl.signal})
-      .then(function(r){clearTimeout(tm);return r.json();}).then(function(j){if(!j.ok||!j.text)throw 0;return j.text;});}
-  function ask(txt){if(busy||!txt.trim())return;busy=true;say(txt,"me");qs.innerHTML="";
-    hist.push({role:"user",content:txt});
-    var t=say("•••","bot typing");
-    function done(a,q){t.remove();say(a,"bot");hist.push({role:"assistant",content:a});chips(q);busy=false;}
-    ai().then(function(a){done(a,[]);}).catch(function(){
-      setTimeout(function(){var n=find(txt.trim()),d=D();
-        if(n)done(n.a,n.q.length?n.q:d.start);else done(d.fallback,d.start);},450);});}
-  function open(){win.hidden=false;fab.hidden=true;if(!started){started=true;hist=[];say(D().hi,"bot");chips(D().start);}setTimeout(function(){inp.focus();},50);}
-  function close(){win.hidden=true;if(inView)fab.hidden=false;}
-  var inView=false,card=$("#chatcard");
-  if("IntersectionObserver" in window&&card){new IntersectionObserver(function(es){inView=es[0].isIntersecting;if(win.hidden)fab.hidden=!inView;},{threshold:.15}).observe(card);}
-  fab.onclick=open;$("#cbx").onclick=close;
-  $("#cbform").onsubmit=function(e){e.preventDefault();var v=inp.value;inp.value="";ask(v);};
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!win.hidden)close();});
-  window.openDemoChat=open;
+  var fab=$("#cbfab"),card=$("#chatcard");
+  function open(){location.href="ai-chat-preview/index.html?bot=studio";}
+  if("IntersectionObserver" in window&&card){new IntersectionObserver(function(es){fab.hidden=!es[0].isIntersecting;},{threshold:.15}).observe(card);}
+  fab.onclick=open;window.openDemoChat=open;
   document.querySelectorAll("[data-demochat]").forEach(function(b){b.onclick=open;});
-  $("#lang").addEventListener("click",function(){if(started){log.innerHTML="";hist=[];say(D().hi,"bot");chips(D().start);}});
 })();
-
 /* ---------- Try the magic: зурах · ид шид · хувцас турших ---------- */
 Object.assign(T.mn,{mg_btn:"✦ Ид шидийг турших",mg_sub:"Хуруугаараа агаарт зурж, санаагаа амилуул!",mg_h:"Хэрхэн ашиглах вэ?",
  mg_t_draw:"✎ Зурах",mg_t_spell:"✦ Ид шид",mg_t_wear:"👕 Хувцас турших",
