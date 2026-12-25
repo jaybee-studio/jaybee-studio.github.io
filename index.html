@@ -1051,7 +1051,7 @@ tags:{multi:"Multi-discipline",web:"Web design",brand:"Brand · print · social"
 };
 
 var WORKS=[
- {n:"Luxwood Group",slug:"luxwood",t:"multi",fit:"contain",cats:[{k:"poster",mn:"Постер дизайн",en:"Poster design"},{k:"video",mn:"Видео дизайн",en:"Video design",video:true,fb:["https://www.facebook.com/share/r/1A6L6mUVgD/","https://www.facebook.com/share/v/1MiNg5NmgJ/","https://www.facebook.com/share/r/1FFN99Bi62/","https://www.facebook.com/share/r/19kD5EfVvS/","https://www.facebook.com/share/v/1Hburvnm9N/","https://www.facebook.com/share/r/1DnJpJ6Nww/"]},{k:"guideline",mn:"Guideline",en:"Guideline"},{k:"web",mn:"Веб дизайн",en:"Web design",links:[{n:"Miners Villa сайт",u:"https://jaybee-studio.github.io/miners-villa/villa/"}]},{k:"chatbot",mn:"Чат бот",en:"Chatbot"},{k:"finance",mn:"Санхүү бүртгэлийн автоматжуулалт",en:"Finance bookkeeping automation",locked:true}],c1:"#0c2a22",c2:"#b8935a",ink:"#f1e3c6"},
+ {n:"Luxwood Group",slug:"luxwood",t:"multi",fit:"contain",cats:[{k:"poster",mn:"Постер дизайн",en:"Poster design"},{k:"video",mn:"Видео дизайн",en:"Video design",video:true,fb:["https://www.facebook.com/share/r/1A6L6mUVgD/","https://www.facebook.com/share/v/1MiNg5NmgJ/","https://www.facebook.com/share/r/1FFN99Bi62/","https://www.facebook.com/share/r/19kD5EfVvS/","https://www.facebook.com/share/v/1Hburvnm9N/","https://www.facebook.com/share/r/1DnJpJ6Nww/"]},{k:"guideline",mn:"Guideline",en:"Guideline"},{k:"web",mn:"Веб дизайн",en:"Web design",links:[{n:"Luxwood вэб · Concept",u:"https://jaybee-studio.github.io/miners-villa/"},{n:"Miners Villa 3D · Concept",u:"https://jaybee-studio.github.io/miners-villa/villa/"}]},{k:"chatbot",mn:"Чат бот",en:"Chatbot"},{k:"finance",mn:"Санхүү бүртгэлийн автоматжуулалт",en:"Finance bookkeeping automation",locked:true}],c1:"#0c2a22",c2:"#b8935a",ink:"#f1e3c6"},
  {n:"Bugat Lodge",slug:"bugat-lodge",t:"brand",c1:"#0e1d3a",c2:"#c4a25a",ink:"#f3ead4"},
  {n:"Derma Solution",slug:"derma-solution",t:"brandsoc",c1:"#0f766e",c2:"#f5a623",ink:"#ffffff"},
  {n:"Social guideline",slug:"social-guideline",t:"guide",c1:"#173f9c",c2:"#e9a800",ink:"#ffffff"},
@@ -1387,8 +1387,9 @@ function loadCat(){
   var base="works/"+w.slug+(mine?"/"+mine:"");
   (w.sources?Promise.all(w.sources.map(function(slug){return probeAll("works/"+slug,false);})).then(function(lists){return [].concat.apply([],lists);}):probeAll(base,!!(cat&&cat.video))).then(function(list){
     if(G.w!==w||G.cat!==mine)return;
+    if(w.slug==="luxwood"&&mine==="web"&&list.length>=15)list=list.slice(10).concat(list.slice(0,10));
     G.list=list;G.loading=false;G.i=0;showImg();
-    if(list.length)$("#mnote").textContent=list.length+" "+T[lang].m_items;
+    if(list.length)$("#mnote").textContent=list.length+" "+T[lang].m_items+(w.slug==="luxwood"&&mine==="web"?(lang==="mn"?" · 2026 оны концепц төсөл. Албан ёсны ашиглалтад шилжээгүй.":" · 2026 concept project. Not officially handed over."):"");
   });
 }
 function openWork(idx,opener){
