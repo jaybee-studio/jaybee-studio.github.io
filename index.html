@@ -1385,9 +1385,8 @@ function loadCat(){
   if(cat&&cat.locked){G.locked=true;G.loading=false;showImg();return;}
   G.locked=false;G.loading=true;showImg();
   var base="works/"+w.slug+(mine?"/"+mine:"");
-  (w.sources?Promise.all(w.sources.map(function(slug){return probeAll("works/"+slug,false);})).then(function(lists){return [].concat.apply([],lists);}):probeAll(base,!!(cat&&cat.video))).then(function(list){
+  (w.slug==="luxwood"&&mine==="web"?Promise.resolve([11,12,13,14,15].map(function(n){return base+"/"+n+".jpg";})):w.sources?Promise.all(w.sources.map(function(slug){return probeAll("works/"+slug,false);})).then(function(lists){return [].concat.apply([],lists);}):probeAll(base,!!(cat&&cat.video))).then(function(list){
     if(G.w!==w||G.cat!==mine)return;
-    if(w.slug==="luxwood"&&mine==="web"&&list.length>=15)list=list.slice(10).concat(list.slice(0,10));
     G.list=list;G.loading=false;G.i=0;showImg();
     if(list.length)$("#mnote").textContent=list.length+" "+T[lang].m_items+(w.slug==="luxwood"&&mine==="web"?(lang==="mn"?" · 2026 оны концепц төсөл. Албан ёсны ашиглалтад шилжээгүй.":" · 2026 concept project. Not officially handed over."):"");
   });
