@@ -1349,6 +1349,7 @@ function showImg(){
     var s1=document.createElement("span");s1.textContent=G.loading?"…":((cat?cat[lang]+" · ":"")+t.m_soon);
     soon.appendChild(s1);$("#mthumbs").innerHTML="";return;
   }
+  if(G.w.slug==="sain-sonsogch"||G.w.slug==="namuun-psychologist"){var caseBar=$("#mlinkbar");[{url:"works/sain-sonsogch/case/",mn:"Төслийн кейс · Өмнөх/шинэ ↗",en:"Case study · before/after ↗"},{url:"works/sain-sonsogch/case/#demo",mn:"Интерактив демо турших ↗",en:"Try interactive demo ↗"}].forEach(function(it){var a=document.createElement("a");a.href=it.url;a.target="_blank";a.rel="noopener";a.textContent=it[lang];caseBar.appendChild(a);});}
   var LKS=(cat&&cat.links)||G.w.links;
   if(LKS){var lb=$("#mlinkbar");LKS.forEach(function(l){var a=document.createElement("a");a.href=l.u;a.target="_blank";a.rel="noopener";a.textContent=l.n+" ↗";lb.appendChild(a);});}
   if(G.w.slug==="sain-sonsogch"&&L[G.i]&&!(cat&&cat.video)){var full=document.createElement("a");full.href=corrected?"works/sain-sonsogch/guideline/view.html?p="+(G.i+1):L[G.i];full.target="_blank";full.rel="noopener";full.textContent=corrected?(lang==="mn"?"Засварласан хуудсыг томоор харах ↗":"View proofread page ↗"):(lang==="mn"?"Эх зургийг томоор харах ↗":"View full-size image ↗");$("#mlinkbar").appendChild(full);}
