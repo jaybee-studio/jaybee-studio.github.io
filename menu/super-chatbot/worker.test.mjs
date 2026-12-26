@@ -32,3 +32,7 @@ test('feedback overrides keyword price and pauses for owner',()=>{const r=respon
 test('unknown waits for owner without promising an answer',()=>{const r=respond({text:'өөр асуулт байна'});assert.equal(r.intent,'UNKNOWN');assert.equal(r.state.paused,true);assert.match(r.text,/ажилтан нягталж/);});
 test('feedback interrupts demo and pauses',()=>{const st=respond({text:'демо'}).state;assert.equal(respond({text:'гомдол байна'},st).state.paused,true);});
 test('owner approval prevents model from auto-routing unknown',async()=>{const e={text:'шинэ сонин асуулт'},st=initial(),base=respond(e,st);const env={OWNER_APPROVAL_REQUIRED:'true',AI_ENABLED:'true',AI_FREE_PLAN_CONFIRMED:'true',AI_MODEL:'fake',AI:{run(){throw Error('must not call')}}};assert.equal(await aiFallback(env,e,st,base),base);});
+
+import {filterTestEvents} from './worker.mjs';
+test('owner-only trial rejects ordinary conversations',()=>{const a=[{text:'үнэ',id:'n'},{text:'QRTEST-1234567890 Pro хэд вэ',id:'y',payload:'PLANS'}];const r=filterTestEvents(a,{TEST_ONLY:'true',TEST_PREFIX:'QRTEST-1234567890'});assert.equal(r.length,1);assert.equal(r[0].text,'Pro хэд вэ');assert.equal(r[0].payload,'');});
+test('trial without secret fails closed',()=>assert.deepEqual(filterTestEvents([{text:'үнэ'}],{TEST_ONLY:'true'}),[]));
