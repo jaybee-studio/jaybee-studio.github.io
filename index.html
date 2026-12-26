@@ -217,6 +217,7 @@ button.work{font:inherit;color:inherit;text-align:left;padding:0;cursor:pointer;
 .mclose{flex:none;width:2.4rem;height:2.4rem;padding:0;font-size:1rem;line-height:1}
 .mstage{position:relative;flex:1 1 auto;min-height:260px;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}
 .mstage img{max-width:100%;max-height:62vh;object-fit:contain;display:block}
+.mstage svg.sain-corrected{display:block;width:min(100%,62vh);height:auto;max-height:62vh;flex:none}
 @keyframes mfade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 .mstage img.swap{animation:mfade .28s ease both}
 @media (prefers-reduced-motion:reduce){.mstage img.swap{animation:none}}
@@ -959,6 +960,7 @@ footer .script2{font-family:var(--script);writing-mode:vertical-lr;color:var(--g
   </div>
 </div>
 
+<script src="works/sain-sonsogch/guideline/corrections.js?v=2"></script>
 <script>
 /* Холбоо барих сувгууд. Хоосон бол харагдахгүй. telegram: @-гүй username (жишээ: "jakjjak"). */
 var CONFIG={phone:"89372001",email:"jakj8336@gmail.com",telegram:"",facebook:"",instagram:"",endpoint:"https://jaybee.jakj8334.workers.dev"}; /* endpoint: Cloudflare Worker-ийн URL. Хоосон бол автомат илгээлт идэвхгүй. */
@@ -1309,6 +1311,8 @@ function renderLock(){
 }
 function showImg(){
   var t=T[lang],L=G.list,img=$("#mimg"),vid=$("#mvid"),soon=$("#msoon"),lock=$("#mlock"),cat=curCat(),multi=L.length>1;
+  var prevCorrection=$("#mstage").querySelector("svg.sain-corrected");if(prevCorrection)prevCorrection.remove();
+  var corrected=G.w&&G.w.slug==="sain-sonsogch"&&G.cat==="guideline"&&window.SainGuideline&&SainGuideline.has(G.i+1)&&L[G.i];
   img.hidden=true;vid.hidden=true;soon.hidden=true;lock.hidden=true;$("#mlinkbar").innerHTML="";
   if(!vid.paused)vid.pause();
   $("#mcount").hidden=true;$("#mprev").hidden=true;$("#mnext").hidden=true;
@@ -1347,9 +1351,10 @@ function showImg(){
   }
   var LKS=(cat&&cat.links)||G.w.links;
   if(LKS){var lb=$("#mlinkbar");LKS.forEach(function(l){var a=document.createElement("a");a.href=l.u;a.target="_blank";a.rel="noopener";a.textContent=l.n+" ↗";lb.appendChild(a);});}
-  if(G.w.slug==="sain-sonsogch"&&L[G.i]&&!(cat&&cat.video)){var full=document.createElement("a");full.href=L[G.i];full.target="_blank";full.rel="noopener";full.textContent=lang==="mn"?"Эх зургийг томоор харах ↗":"View full-size image ↗";$("#mlinkbar").appendChild(full);}
+  if(G.w.slug==="sain-sonsogch"&&L[G.i]&&!(cat&&cat.video)){var full=document.createElement("a");full.href=corrected?"works/sain-sonsogch/guideline/view.html?p="+(G.i+1):L[G.i];full.target="_blank";full.rel="noopener";full.textContent=corrected?(lang==="mn"?"Засварласан хуудсыг томоор харах ↗":"View proofread page ↗"):(lang==="mn"?"Эх зургийг томоор харах ↗":"View full-size image ↗");$("#mlinkbar").appendChild(full);}
   var isVid=!!(cat&&cat.video);
   if(isVid){vid.hidden=false;if(vid.getAttribute("src")!==L[G.i])vid.src=L[G.i];}
+  else if(corrected){var proof=SainGuideline.make(G.i+1,L[G.i]);proof.classList.add("sain-corrected");$("#mstage").insertBefore(proof,$("#mprev"));}
   else{img.hidden=false;if(img.getAttribute("src")!==L[G.i]){img.classList.remove("swap");void img.offsetWidth;img.classList.add("swap");}img.src=L[G.i];img.alt=G.w.n+" "+(G.i+1);
     if(multi)[1,-1].forEach(function(d){var n=new Image();n.src=L[(G.i+d+L.length)%L.length];});}
   $("#mcount").hidden=!multi;$("#mcount").textContent=(G.i+1)+" / "+L.length;
