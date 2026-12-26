@@ -3,7 +3,7 @@ main = "worker.mjs"
 compatibility_date = "2026-12-26"
 
 [vars]
-META_PAGE_ID = "61598253561239"
+META_PAGE_ID = "1463751343496568"
 BOT_ENABLED = "false"
 AI_ENABLED = "false"
 AI_FREE_PLAN_CONFIRMED = "false"
