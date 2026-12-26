@@ -113,6 +113,14 @@ async function sendMessage(env,sid,reply){
  return r.ok;
 }
 
+// Private trial mode: only an exact owner-held marker is accepted, never a normal customer message.
+export function filterTestEvents(events,env){
+  if(env.TEST_ONLY!=='true')return events;
+  const prefix=String(env.TEST_PREFIX||'');
+  if(prefix.length<12)return [];
+  return events.filter(e=>e.text.startsWith(prefix+' ')).map(e=>({...e,text:e.text.slice(prefix.length+1),payload:''}));
+}
+
 // Optional model-assisted intent classification, not free-form sales claims.
 // It is disabled by default and must not be enabled until account free-plan
 // limits and the customer-facing disclosure/data handling are verified.
@@ -166,7 +174,7 @@ export default {
     if(!await verifySignature(raw,req.headers.get('x-hub-signature-256'),env.META_APP_SECRET))return plain('Forbidden',403);
     let obj;try{obj=JSON.parse(new TextDecoder().decode(raw))}catch(_){return plain('Bad request',400)}
     if(env.BOT_ENABLED!=='true'||env.META_PAGE_ID!==allowedPage||!env.SESSIONS)return plain('EVENT_RECEIVED');
-    const events=extractEvents(obj);
+    const events=filterTestEvents(extractEvents(obj),env);
     // Incoming messages only, no public comments, outbound marketing or unsolicited messages.
     ctx.waitUntil(Promise.allSettled(events.map(e=>env.SESSIONS.get(env.SESSIONS.idFromName(e.sid)).fetch('https://internal/event',{method:'POST',body:JSON.stringify(e)}))));
     return plain('EVENT_RECEIVED');
