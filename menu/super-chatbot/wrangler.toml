@@ -1,0 +1,17 @@
+name = "erdenet-qr-menu-chatbot"
+main = "worker.mjs"
+compatibility_date = "2026-12-26"
+
+[vars]
+META_PAGE_ID = "61598253561239"
+BOT_ENABLED = "false"
+AI_ENABLED = "false"
+AI_FREE_PLAN_CONFIRMED = "false"
+
+[[durable_objects.bindings]]
+name = "SESSIONS"
+class_name = "QrSession"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["QrSession"]
