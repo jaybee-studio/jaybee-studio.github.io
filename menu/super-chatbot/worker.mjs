@@ -3,8 +3,9 @@
 export const MENU_URL='https://jaybee-studio.github.io/menu/';
 export const EXAMPLE_URL='https://jaybee-restaurant.jakj8334.workers.dev/m/e1eebc18-9c8d-420d-8ac1-0b837e27da72';
 const QUICK=[['Багц ба үнэ','PLANS'],['Үнэгүй демо','DEMO'],['QR хэрхэн ажиллах','QR'],['Ажилтантай ярих','HUMAN']];
-const FLAGS={free:'FREE',pro:'PRO',business:'BUSINESS',plans:'PLANS',discount:'DISCOUNT',demo:'DEMO',example:'EXAMPLE',qr:'QR',setup:'SETUP',pos:'POS',payment:'PAYMENT',edit:'EDIT',human:'HUMAN',privacy:'PRIVACY',greeting:'MENU',reset:'MENU',resume:'RESUME',cancel:'CANCEL'};
+const FLAGS={review:'REVIEW',free:'FREE',pro:'PRO',business:'BUSINESS',plans:'PLANS',discount:'DISCOUNT',demo:'DEMO',example:'EXAMPLE',qr:'QR',setup:'SETUP',pos:'POS',payment:'PAYMENT',edit:'EDIT',human:'HUMAN',privacy:'PRIVACY',greeting:'MENU',reset:'MENU',resume:'RESUME',cancel:'CANCEL'};
 const PHRASES=[
+ ['review',[/санал|хүсэлт|гомдол|буцаалт|буцааж|мөнгө буца|нөхөн|тохиролц|гэрээ|бартер|хямдруул|үнэ тохир|алдаа|асуудал|ажиллахгүй|болохгүй|өөр санал|gomdol|sanal|huselt|refund|complaint|feedback|custom|negotiat|bug|problem|does not work/]],
  ['human',[/ажилтан|менежер|оператор|хүнтэй|хүнтэй ярих|админтай|ajiltan|manager|operator|huntei|human|support/]],
  ['privacy',[/устгах|нууцлал|хувийн мэдээлэл|privacy|delete data/]],
  ['payment',[/qpay|кьюпэй|кью пэй|төлөх|банк|карт|кассаас|bank|card|payment/]],
@@ -40,7 +41,8 @@ const DATA={
  EDIT:['Цэсний бүтээгдэхүүн, үнэ, зураг, ангиллыг удирдлагын хэсгээс шинэчлэх боломжтой. Үнэгүй багцын тооны хязгаар үйлчилнэ.',[['Үнэгүй багц','FREE'],['Демо','DEMO']]],
  PRIVACY:['Таны Messenger-д илгээсэн мэдээлэл тухайн чатад харагдана. Нууц үг, банкны мэдээлэл, нэг удаагийн код бүү илгээгээрэй. Мэдээллээ устгуулах болон ажилтнаас лавлах бол «Ажилтантай ярих» гэж бичээрэй.',[['Ажилтан','HUMAN'],['Үндсэн цэс','MENU']]],
  HUMAN:['Та асуултаа энэ Messenger ярианд бичээрэй. Автомат туслахыг түр зогсоолоо. Ажилтан Page Inbox-оос яриаг үргэлжлүүлэх боломжтой; хариу ирэх цагийг амлахгүй. Дахин боттой ярих бол «БОТ» гэж бичнэ үү.',[['Бот руу буцах','RESUME']]],
- UNKNOWN:['Энэ асуултыг баттай хариулах мэдээлэл алга. Та багцын үнэ, QR код, үнэгүй демо эсвэл ажилтантай ярих сонголтоос сонгоод лавлаж болно.',QUICK],
+ REVIEW:['Таны санал, хүсэлт, асуултыг авлаа. Үүнийг ажилтан нягталж байж хариулна. Автомат хариуг түр зогсоолоо.',[]],
+ UNKNOWN:['Таны асуултыг авлаа. Баттай мэдээлэл шаардлагатай тул ажилтан нягталж байж хариулна. Автомат хариуг түр зогсоолоо.',[]],
 };
 const ALLOWED=new Set([...Object.keys(DATA),'DEMO','RESUME','CANCEL','SKIP','LEAD_DONE']);
 export function initial(){return {step:'idle',topic:'MENU',paused:false};}
@@ -48,13 +50,14 @@ const cleanState=(s)=>({step:['idle','business','tables','menu'].includes(s?.ste
 function out(state,text,quick=[],intent='unknown'){return {state,text,quick:quick.map(([title,payload])=>({title,payload})),intent};}
 function isResume(t){return /^(бот|bot|resume|бот руу буцах|үндсэн цэс|main menu|menu)$/i.test(t)}
 function isCancel(t){return /^(болих|цуцлах|cancel|зогсоох|хэрэггүй)$/i.test(t)}
-function directState(state,id){let s={...state,step:'idle',topic:id};if(id==='HUMAN')s.paused=true;if(id==='MENU')s.paused=false;const d=DATA[id]||DATA.UNKNOWN;return out(s,d[0],d[1],id);}
+function directState(state,id){let s={...state,step:'idle',topic:id};if(['HUMAN','REVIEW','UNKNOWN'].includes(id))s.paused=true;if(id==='MENU')s.paused=false;const d=DATA[id]||DATA.UNKNOWN;return out(s,d[0],d[1],id);}
 export function respond(input={},previous=initial()){
  let st=cleanState(previous), t=normalize(input.text), p=ALLOWED.has(input.payload)?input.payload:'';
  if(p==='RESUME'||isResume(t))return directState(initial(),'MENU');
  if(st.paused)return out(st,'',[],'paused');
  if(p==='CANCEL'||isCancel(t))return out(initial(),'Туршилтын хүсэлтээ болилоо. Та хүсвэл дараа дахин эхлүүлж болно.',QUICK,'cancel');
  if(p==='HUMAN'||classify(t)==='human')return directState(st,'HUMAN');
+ if(p==='REVIEW'||classify(t)==='review')return directState(st,'REVIEW');
  // Each incoming attachment is acknowledged without retrieving its contents or URL.
  if(st.step==='menu'&&input.attachment===true)return out({...st,step:'idle',topic:'DEMO'},'Цэсийн файл/зураг энэ Messenger ярианд ирсэн байна. Ажилтантай ярихыг сонговол манай баг мэдээллийг нягтална. Демо бэлэн болсон эсвэл захиалга баталгаажсан гэж үзэхгүй.',[['Ажилтан','HUMAN'],['Үндсэн цэс','MENU']],'demo_attachment');
  if(st.step!=='idle'&&!p){
@@ -78,7 +81,7 @@ export function respond(input={},previous=initial()){
   Set only the QR Page's secrets after authorization and platform review. */
 const json=(obj,status=200)=>new Response(JSON.stringify(obj),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
 const plain=(s,status=200)=>new Response(s,{status,headers:{'Cache-Control':'no-store'}});
-const allowedPage='61598253561239';
+const allowedPage='1463751343496568';
 async function verifySignature(raw,header,secret){
  if(!secret||!/^sha256=[0-9a-f]{64}$/i.test(header||''))return false;
  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['verify']);
@@ -114,7 +117,7 @@ async function sendMessage(env,sid,reply){
 // It is disabled by default and must not be enabled until account free-plan
 // limits and the customer-facing disclosure/data handling are verified.
 export async function aiFallback(env,event,state,base){
- if(base.intent!=='UNKNOWN'||state?.step!=='idle'||state?.paused||env.AI_ENABLED!=='true'||env.AI_FREE_PLAN_CONFIRMED!=='true'||!env.AI||!env.AI_MODEL||event.attachment)return base;
+ if(env.OWNER_APPROVAL_REQUIRED==='true'||base.intent!=='UNKNOWN'||state?.step!=='idle'||state?.paused||env.AI_ENABLED!=='true'||env.AI_FREE_PLAN_CONFIRMED!=='true'||!env.AI||!env.AI_MODEL||event.attachment)return base;
  let text=String(event.text||'').trim();
  if(text.length<3||text.length>400||/\d{5,}|@|https?:|нууц үг|password|дансны дугаар|otp/i.test(text))return base;
  try{
