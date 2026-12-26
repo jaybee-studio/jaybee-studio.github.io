@@ -6,6 +6,7 @@ compatibility_date = "2026-12-26"
 META_PAGE_ID = "1463751343496568"
 BOT_ENABLED = "false"
 AI_ENABLED = "false"
+OWNER_APPROVAL_REQUIRED = "true"
 AI_FREE_PLAN_CONFIRMED = "false"
 
 [[durable_objects.bindings]]
