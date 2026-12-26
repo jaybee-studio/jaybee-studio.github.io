@@ -12,7 +12,7 @@ test('invalid table input retains flow',()=>{let r=respond({text:'демо'});r=
 test('skip flow',()=>{let r=respond({text:'демо'});r=respond({text:'Demo Cafe'},r.state);/* "Demo Cafe" may be interpreted as intent, use another name */if(r.state.step!=='tables')r=respond({text:'Жишээ кафе'},r.state);r=respond({payload:'SKIP'},r.state);assert.equal(r.state.step,'menu');r=respond({payload:'SKIP'},r.state);assert.equal(r.state.step,'idle');});
 test('handoff pauses and resumes without promising notification',()=>{let r=respond({text:'ажилтантай ярих'});assert.equal(r.state.paused,true);assert.equal(respond({text:'үнэ хэд вэ'},r.state).text,'');assert.equal(respond({text:'БОТ'},r.state).state.paused,false);});
 test('payment does not claim live QPay',()=>assert.match(respond({text:'QPay'}).text,/тусдаа мерчант/));
-const page='61598253561239',now=Date.now();
+const page='1463751343496568',now=Date.now();
 function event(o={}){return {sender:{id:'123456789'},recipient:{id:page},timestamp:now,message:{mid:'test-1',text:'үнэ'},...o}}
 function wrap(e,id=page){return {object:'page',entry:[{id,messaging:[e]}]}}
 test('accept only valid incoming QR Page event',()=>assert.equal(extractEvents(wrap(event()),now).length,1));
@@ -27,3 +27,8 @@ import {aiFallback} from './worker.mjs';
 test('AI disabled by default and input not sent',async()=>{let event={text:'өөр асуулт'},st=initial(),base=respond(event,st);const env={AI:{run(){throw Error('must not call')}}};assert.equal(await aiFallback(env,event,st,base),base);});
 test('model decision constrained to verified source',async()=>{let event={text:'шинэ сонин асуулт'},st=initial(),base=respond(event,st);const env={AI_ENABLED:'true',AI_FREE_PLAN_CONFIRMED:'true',AI_MODEL:'fake',AI:{run(){return {response:'PLANS'}}}};const r=await aiFallback(env,event,st,base);assert.equal(r.intent,'PLANS');assert.match(r.text,/19,900/);});
 test('model cannot make free-form claims',async()=>{let event={text:'шинэ сонин асуулт'},st=initial(),base=respond(event,st);const env={AI_ENABLED:'true',AI_FREE_PLAN_CONFIRMED:'true',AI_MODEL:'fake',AI:{run(){return {response:'Payment confirmed. Send money.'}}}};assert.equal(await aiFallback(env,event,st,base),base);});
+
+test('feedback overrides keyword price and pauses for owner',()=>{const r=respond({text:'Үнийн талаар санал хүсэлт байна'});assert.equal(r.intent,'REVIEW');assert.equal(r.state.paused,true);assert.equal(respond({text:'pro хэд вэ'},r.state).text,'');});
+test('unknown waits for owner without promising an answer',()=>{const r=respond({text:'өөр асуулт байна'});assert.equal(r.intent,'UNKNOWN');assert.equal(r.state.paused,true);assert.match(r.text,/ажилтан нягталж/);});
+test('feedback interrupts demo and pauses',()=>{const st=respond({text:'демо'}).state;assert.equal(respond({text:'гомдол байна'},st).state.paused,true);});
+test('owner approval prevents model from auto-routing unknown',async()=>{const e={text:'шинэ сонин асуулт'},st=initial(),base=respond(e,st);const env={OWNER_APPROVAL_REQUIRED:'true',AI_ENABLED:'true',AI_FREE_PLAN_CONFIRMED:'true',AI_MODEL:'fake',AI:{run(){throw Error('must not call')}}};assert.equal(await aiFallback(env,e,st,base),base);});
