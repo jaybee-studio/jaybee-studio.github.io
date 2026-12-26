@@ -1052,7 +1052,7 @@ tags:{multi:"Multi-discipline",web:"Web design",brand:"Brand · print · social"
 
 var WORKS=[
  {n:"Намуухан · Сэтгэл зүйч Б. Намуун",slug:"namuun-psychologist",t:"web",fit:"contain",c1:"#6d7356",c2:"#e7e8dc",ink:"#ffffff",note:{mn:"2026 · Анхны брэндийн загвар (архив)",en:"2026 · Original brand design (archive)"}},
- {n:"Сайн сонсогч · Сэтгэл зүйн төв",slug:"sain-sonsogch",t:"web",fit:"contain",c1:"#0a2d55",c2:"#d94035",ink:"#ffffff",note:{mn:"2026 · Брэнд шинэчлэлт, веб ба удирдлагын нэвтрэх хэсэг",en:"2026 · Rebrand, website and admin sign-in"},links:[{n:"namuun.site · Live website",u:"https://namuun.site/"}]},
+ {n:"Сайн сонсогч · Сэтгэл зүйн төв",slug:"sain-sonsogch",t:"multi",fit:"contain",c1:"#0a2d55",c2:"#d94035",ink:"#ffffff",cats:[{k:"web",mn:"Веб дизайн",en:"Web design",links:[{n:"namuun.site · Live website",u:"https://namuun.site/"}],note:{mn:"2026 · Брэнд шинэчлэлт, веб ба удирдлагын нэвтрэх хэсэг",en:"2026 · Rebrand, website and admin sign-in"}},{k:"guideline",mn:"Брэнд гайдлайн",en:"Brand guidelines",note:{mn:"2026 · Брэндийн ном · 01–08",en:"2026 · Brand book · 01–08"}},{k:"poster",mn:"Постер дизайн",en:"Poster design",note:{mn:"2026 · Сошиал контентын загварууд",en:"2026 · Social media design examples"}}]},
  {n:"Luxwood Group",slug:"luxwood",t:"multi",fit:"contain",cats:[{k:"poster",mn:"Постер дизайн",en:"Poster design"},{k:"video",mn:"Видео дизайн",en:"Video design",video:true,fb:["https://www.facebook.com/share/r/1A6L6mUVgD/","https://www.facebook.com/share/v/1MiNg5NmgJ/","https://www.facebook.com/share/r/1FFN99Bi62/","https://www.facebook.com/share/r/19kD5EfVvS/","https://www.facebook.com/share/v/1Hburvnm9N/","https://www.facebook.com/share/r/1DnJpJ6Nww/"]},{k:"guideline",mn:"Guideline",en:"Guideline"},{k:"web",mn:"Веб дизайн",en:"Web design",links:[{n:"Luxwood вэб · Concept",u:"https://jaybee-studio.github.io/miners-villa/"},{n:"Miners Villa 3D · Concept",u:"https://jaybee-studio.github.io/miners-villa/villa/"}]},{k:"chatbot",mn:"Чат бот",en:"Chatbot"},{k:"finance",mn:"Санхүү бүртгэлийн автоматжуулалт",en:"Finance bookkeeping automation",locked:true}],c1:"#0c2a22",c2:"#b8935a",ink:"#f1e3c6"},
  {n:"Bugat Lodge",slug:"bugat-lodge",t:"brand",c1:"#0e1d3a",c2:"#c4a25a",ink:"#f3ead4"},
  {n:"Derma Solution",slug:"derma-solution",t:"brandsoc",c1:"#0f766e",c2:"#f5a623",ink:"#ffffff"},
@@ -1347,6 +1347,7 @@ function showImg(){
   }
   var LKS=(cat&&cat.links)||G.w.links;
   if(LKS){var lb=$("#mlinkbar");LKS.forEach(function(l){var a=document.createElement("a");a.href=l.u;a.target="_blank";a.rel="noopener";a.textContent=l.n+" ↗";lb.appendChild(a);});}
+  if(G.w.slug==="sain-sonsogch"&&L[G.i]&&!(cat&&cat.video)){var full=document.createElement("a");full.href=L[G.i];full.target="_blank";full.rel="noopener";full.textContent=lang==="mn"?"Эх зургийг томоор харах ↗":"View full-size image ↗";$("#mlinkbar").appendChild(full);}
   var isVid=!!(cat&&cat.video);
   if(isVid){vid.hidden=false;if(vid.getAttribute("src")!==L[G.i])vid.src=L[G.i];}
   else{img.hidden=false;if(img.getAttribute("src")!==L[G.i]){img.classList.remove("swap");void img.offsetWidth;img.classList.add("swap");}img.src=L[G.i];img.alt=G.w.n+" "+(G.i+1);
@@ -1390,7 +1391,7 @@ function loadCat(){
   (w.slug==="luxwood"&&mine==="web"?Promise.resolve([11,12,13,14,15].map(function(n){return base+"/"+n+".jpg";})):w.sources?Promise.all(w.sources.map(function(slug){return probeAll("works/"+slug,false);})).then(function(lists){return [].concat.apply([],lists);}):probeAll(base,!!(cat&&cat.video))).then(function(list){
     if(G.w!==w||G.cat!==mine)return;
     G.list=list;G.loading=false;G.i=0;showImg();
-    if(list.length)$("#mnote").textContent=list.length+" "+T[lang].m_items+(w.note?" · "+w.note[lang]:"")+(w.slug==="luxwood"&&mine==="web"?(lang==="mn"?" · 2026 оны концепц төсөл. Албан ёсны ашиглалтад шилжээгүй.":" · 2026 concept project. Not officially handed over."):"");
+    if(list.length)$("#mnote").textContent=list.length+" "+T[lang].m_items+((cat&&cat.note)?" · "+cat.note[lang]:w.note?" · "+w.note[lang]:"")+(w.slug==="luxwood"&&mine==="web"?(lang==="mn"?" · 2026 оны концепц төсөл. Албан ёсны ашиглалтад шилжээгүй.":" · 2026 concept project. Not officially handed over."):"");
   });
 }
 function openWork(idx,opener){
