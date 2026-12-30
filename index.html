@@ -1053,6 +1053,7 @@ tags:{multi:"Multi-discipline",web:"Web design",brand:"Brand · print · social"
 };
 
 var WORKS=[
+ {n:"Nomadia ERP",slug:"nomadia-erp",t:"web",cover:"works/nomadia-erp/cover.svg",caseUrl:"works/nomadia-erp/",c1:"#071535",c2:"#f5c85b",ink:"#ffffff",desc:{mn:"Зочид буудал, рестораны нэгдсэн удирдлагын систем · Демо",en:"Hotel and restaurant management · Product demo"}},
  {n:"Намуухан · Сэтгэл зүйч Б. Намуун",slug:"namuun-psychologist",t:"web",fit:"contain",c1:"#6d7356",c2:"#e7e8dc",ink:"#ffffff",note:{mn:"2026 · Анхны брэндийн загвар (архив)",en:"2026 · Original brand design (archive)"}},
  {n:"Сайн сонсогч · Сэтгэл зүйн төв",slug:"sain-sonsogch",t:"multi",fit:"contain",c1:"#0a2d55",c2:"#d94035",ink:"#ffffff",cats:[{k:"web",mn:"Веб дизайн",en:"Web design",links:[{n:"namuun.site · Live website",u:"https://namuun.site/"}],note:{mn:"2026 · Брэнд шинэчлэлт, веб ба удирдлагын нэвтрэх хэсэг",en:"2026 · Rebrand, website and admin sign-in"}},{k:"guideline",mn:"Брэнд гайдлайн",en:"Brand guidelines",note:{mn:"2026 · Брэндийн ном · 01–08",en:"2026 · Brand book · 01–08"}},{k:"poster",mn:"Постер дизайн",en:"Poster design",note:{mn:"2026 · Сошиал контентын загварууд",en:"2026 · Social media design examples"}}]},
  {n:"Luxwood Group",slug:"luxwood",t:"multi",fit:"contain",cats:[{k:"poster",mn:"Постер дизайн",en:"Poster design"},{k:"video",mn:"Видео дизайн",en:"Video design",video:true,fb:["https://www.facebook.com/share/r/1A6L6mUVgD/","https://www.facebook.com/share/v/1MiNg5NmgJ/","https://www.facebook.com/share/r/1FFN99Bi62/","https://www.facebook.com/share/r/19kD5EfVvS/","https://www.facebook.com/share/v/1Hburvnm9N/","https://www.facebook.com/share/r/1DnJpJ6Nww/"]},{k:"guideline",mn:"Guideline",en:"Guideline"},{k:"web",mn:"Веб дизайн",en:"Web design",links:[{n:"Luxwood вэб · Concept",u:"https://jaybee-studio.github.io/miners-villa/"},{n:"Miners Villa 3D · Concept",u:"https://jaybee-studio.github.io/miners-villa/villa/"}]},{k:"chatbot",mn:"Чат бот",en:"Chatbot"},{k:"finance",mn:"Санхүү бүртгэлийн автоматжуулалт",en:"Finance bookkeeping automation",locked:true}],c1:"#0c2a22",c2:"#b8935a",ink:"#f1e3c6"},
@@ -1119,11 +1120,11 @@ function renderWorks(){
     var m=document.createElement("div");m.className="meta";
     var a=document.createElement("span");a.textContent=w.n;
     var tg=document.createElement("span");tg.className="go";tg.textContent=T[lang].tags[w.t]+" ↗";
-    m.appendChild(a);m.appendChild(tg);el.appendChild(th);el.appendChild(m);g.appendChild(el);
-    el.addEventListener("click",function(){openWork(idx,el);});
+    m.appendChild(a);m.appendChild(tg);el.appendChild(th);el.appendChild(m);if(w.desc){var d=document.createElement("p");d.textContent=w.desc[lang];d.style.cssText="margin:0;padding:0 1.1rem 1rem;color:var(--muted,inherit);font-size:.84rem;line-height:1.45";el.appendChild(d);}g.appendChild(el);
+    el.addEventListener("click",function(){if(w.caseUrl){location.href=w.caseUrl+(lang==="en"?"?lang=en":"");return;}openWork(idx,el);});
     var cv=coverOK[w.slug];
     if(cv)setCover(th,cv,w.fit);
-    else if(cv===undefined)tryImg("works/"+w.slug+(w.cats?"/"+w.cats[0].k:"")+"/1.jpg",function(src){coverOK[w.slug]=src;setCover(th,src,w.fit);},function(){coverOK[w.slug]=false;});
+    else if(cv===undefined)tryImg(w.cover||("works/"+w.slug+(w.cats?"/"+w.cats[0].k:"")+"/1.jpg"),function(src){coverOK[w.slug]=src;setCover(th,src,w.fit);},function(){coverOK[w.slug]=false;});
   });
   renderFilters();applyFilter(false);
 }
